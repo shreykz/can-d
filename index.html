@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta
+			name="description"
+			content="Game: Run through Sand Dunes. Capture oasis before evil hit you."
+		>
+		<script type="importmap">
+		{
+			"imports": {
+				"three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+				"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+			}
+		}
+		</script>
+		<script type="module" src="/static/js/main.js"></script>
+		<script
+			defer
+			src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+		></script>
+		<link rel="stylesheet" href="/static/css/style.css">
+		<title>Can-D (Sandy)</title>
+	</head>
+
+	<body>
+		<div x-data="gameData">
+			<canvas x-ref="scene" />
+		</div>
+	</body>
+</html>
