@@ -1,4 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Knewave&display=swap");
+
+:root {
+	--desert-yellow-color: #ffff80;
+	--desert-green-color: #c0ff80;
+	--desert-red-color: #ffc080;
+	--desert-oasis-color: #80c0ff;
+	--desert-gray-color: #b0b0b0;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
 * {
 	margin: 0;
 	padding: 0;
+	font-family: "Knewave", system-ui;
+}
+
+canvas {
+	display: block;
+	width: 100vw !important;
+	height: 100vh !important;
+}
+
+#opening-overlay h1 {
+	color: var(--desert-yellow-color);
+	font-weight; 800;
+	font-size: 50px;
+	cursor: pointer;
+}
+
+.bounce-react-hover {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	transform: scale(1) translateX(0);
+	transition: transform 200ms ease;
+	gap: 10px;
+}
+
+.bounce-react-hover:hover {
+	transform: scale(1.5) translateX(30px);
+	transition: transform 320ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.bounce-react-hover:active {
+	transform: scale(1) translateX(0);
+}
+
+.info-icon {
+	color: var(--desert-yellow-color);
+}
+
+.first-part {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	width: 33%;
+	gap: 10px;
+	padding: 5px 10px;
+}
+
+.primary-button {
+	padding: 10px 25px;
+	font-size: 23px;
+	border-radius: 13px;
+	cursor: pointer;
+	box-shadow: 10px 10px var(--desert-green-color);
+	border: 0;
+	transition: all 320ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.primary-button:active {
+    transform: translate(6px, 6px);
+    box-shadow: 4px 4px var(--desert-green-color);
+    transition-duration: 60ms;
+}
+
+.square-btn {
+	padding: 60px;
+	border-radius: 20px;
+	border: 0;
+	cursor: pointer;
+	box-shadow: 10px 10px var(--desert-green-color);
+	transition: all 320ms cubic-bezier(.34, 1.56,.64,1);
+}
+
+.square-btn:active {
+	transform: translate(6px, 6px);
+	box-shadow: 4px 4px var(--desert-green-color);
+	transition-duration: 60ms;
+}
+
+.square-btn svg {
+    display: block;
+    scale: 4;
 }
