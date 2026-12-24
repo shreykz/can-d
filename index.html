@@ -20,7 +20,9 @@
 			defer
 			src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
 		></script>
-		<script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+		<script
+			src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"
+		></script>
 		<link rel="stylesheet" href="/static/css/style.css">
 		<title>Can-D (Sandy)</title>
 	</head>
@@ -33,28 +35,56 @@
 					x-show="isOpeningVisible"
 					style="position: absolute; inset: 0;"
 				>
-					<div class="header-bar" style="display: flex; flex-direction: row; ">
+					<div class="header-bar" style="display: flex; flex-direction: row;">
 						<div class="first-part">
 							<div class="bounce-react-hover">
 								<h1>CAN-D</h1>
 								<i class="info-icon" data-lucide="info"></i>
 							</div>
 						</div>
-						<div class="second-part" style="width: 33%">
-							
+						<div class="second-part" style="width: 33%; display: flex; flex-direction: row; align-items: center; justify-content: center;">
+							<div class="sound-holder" style="display: flex;	 max-height: max-content; background-color: white;">
+								<i data-lucide="volume-2" style="scale: 2; color: var(--desert-gray-color)"></i>
+							</div>
 						</div>
-						<div style="width: 33%; padding: 10px 20px; display: flex; align-items: center; justify-content: end;">
-							<button class="primary-button" style="color: white; background-color: var(--desert-yellow-color)">About</button>
+						<div
+							style="width: 33%; padding: 10px 20px; display: flex; align-items: center; justify-content: end;"
+						>
+							<button
+								class="primary-button"
+								style="color: white; background-color: var(--desert-yellow-color);"
+							>
+								About
+							</button>
 						</div>
 					</div>
-					<div style="position: absolute; bottom: 0; left: 0; width: 100%; display: flex; flex-direction: row;">
-						<div style="width: 33%"></div>
-						<div style="width: 33%; padding: 30px; display: flex; justify-content: center; gap: 20px; align-items: center;">
-					<button class="square-btn" style="padding: 40px; height: max-content; background-color: var(--desert-oasis-color); color: white;"><i data-lucide="skip-back" style="scale: 2.5"></i></button>
-		<button class="square-btn" style="background-color: var(--desert-yellow-color)"><i data-lucide="play" style="color: white"></i></button>
-							<button class="square-btn" style="padding: 40px; height: max-content; background-color: var(--desert-oasis-color); color: white;"><i data-lucide="graduation-cap" style="scale: 2.5"></i></button>
+					<div
+						style="position: absolute; bottom: 0; left: 0; width: 100%; display: flex; flex-direction: row;"
+					>
+						<div style="width: 33%;"></div>
+						<div
+							style="width: 33%; padding: 30px; display: flex; justify-content: center; gap: 20px; align-items: center;"
+						>
+							<button
+								class="square-btn"
+								style="padding: 40px; height: max-content; background-color: var(--desert-oasis-color); color: white;"
+							>
+								<i data-lucide="skip-back" style="scale: 2.5;"></i>
+							</button>
+							<button
+								class="square-btn"
+								style="background-color: var(--desert-yellow-color);"
+							>
+								<i data-lucide="play" style="color: white;"></i>
+							</button>
+							<button
+								class="square-btn"
+								style="padding: 40px; height: max-content; background-color: var(--desert-oasis-color); color: white;"
+							>
+								<i data-lucide="graduation-cap" style="scale: 2.5;"></i>
+							</button>
 						</div>
-						<div style="width: 33%"></div>
+						<div style="width: 33%;"></div>
 					</div>
 				</div>
 				<div
@@ -64,8 +94,8 @@
 				<canvas x-ref="scene" />
 			</div>
 		</div>
-	<script>
-		lucide.createIcons()
-	</script>
+		<script>
+		lucide.createIcons();
+		</script>
 	</body>
 </html>
