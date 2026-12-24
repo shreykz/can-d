@@ -1,4 +1,5 @@
 import * as THREE from "three"
+import { Sky } from "three/addons/objects/Sky.js";
 
 export function createWorld(scene) {
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -15,7 +16,22 @@ export function createWorld(scene) {
     })
 
     const ground = new THREE.Mesh(groundGeometry, groundMaterial);
-    ground.receiveShadow = true
+    ground.receiveShadow = true // Shadow
 
     scene.add(ground)
+}
+
+export function createSky(scene) {
+  const sky = new Sky();
+  sky.scale.setScalar(1000);
+  scene.add(sky) // Adding sky to scene
+
+  const u = sky.material.uniforms;
+  u.mieCoefficient.value = 0.005 // horizons scattering
+
+  u.rayleigh.value = 2;
+
+  u.sunPosition.value.set(1,0.15,0.6).normalize()
+
+  return sky;
 }
