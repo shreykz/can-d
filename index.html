@@ -35,6 +35,16 @@
 					x-show="isOpeningVisible"
 					style="position: absolute; inset: 0;"
 				>
+					<div x-show="isInstructionsVisible" style="position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.5); justify-items: center; align-items: center; z-index: 5; padding: 10px; 	transition: all 320ms cubic-bezier(0.34, 1.56,0.64,1);">
+						<div class="" style="width: 650px; height: max-content; background-color: white;">
+							<div style="padding: 10px 20px; display: flex; flex-direction: row; gap: 20px; align-items: center;">
+								<button class="close-button" style="border-radius: 120px; border: 0; height: 35px; width: 35px; display: flex; flex-direction: row; justify-content: center; align-items: center;">
+									<i data-lucide="x" @click="toggleInstructions" style="display: block; scale: 0.8; color: var(--desert-gray-color); cursor: pointer;"></i>
+								</button>
+								<h3 style="font-size: 30px; color: var(--desert-green-color);">How it works?</h3>
+							</div>
+						</div>
+					</div>
 					<div class="header-bar" style="display: flex; flex-direction: row;">
 						<div class="first-part">
 							<div class="bounce-react-hover">
@@ -42,7 +52,7 @@
 								<i class="info-icon" data-lucide="info"></i>
 							</div>
 						</div>
-						<div class="second-part" style="width: 33%; display: flex; flex-direction: row; align-items: center; justify-content: center;">
+						<div class="second-part" style="width: 33%; z-index: 1; display: flex; flex-direction: row; align-items: center; justify-content: center;">
 							<div class="sound-holder" style="display: flex;	 max-height: max-content; background-color: white;">
 								<i data-lucide="volume-2" style="scale: 2; color: var(--desert-gray-color)"></i>
 							</div>
@@ -79,6 +89,7 @@
 							</button>
 							<button
 								class="square-btn"
+								@click="toggleInstructions"
 								style="padding: 40px; height: max-content; background-color: var(--desert-oasis-color); color: white;"
 							>
 								<i data-lucide="graduation-cap" style="scale: 2.5;"></i>

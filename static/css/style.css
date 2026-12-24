@@ -8,6 +8,7 @@
 	--desert-gray-color: #b0b0b0;
 	-webkit-user-select: none;
 	user-select: none;
+	-webkit-tap-highlight-color: transparent;
 }
 
 * {
@@ -125,4 +126,8 @@ canvas {
 
 .sound-holder svg {
 	display: block;
+}
+
+.close-button:active {
+	transform: scale(0.8);
 }
