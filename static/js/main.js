@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { createWorld, createSky } from "./world.js";
+import { createPlayer } from "./player.js";
 // Initializing three Djs
 
 document.addEventListener("alpine:init", () => {
@@ -49,8 +50,14 @@ document.addEventListener("alpine:init", () => {
 
 			this.log("Starting game..");
 			// console.log(canvas);
+			//
+			// On screen elements
       createWorld(scene)
       const sky = createSky(scene);
+      const player = createPlayer(scene);
+      player.position.set(0, 2, 5) // Bringing a bit closer on z axis
+
+
     },
 	}));
 });

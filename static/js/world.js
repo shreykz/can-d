@@ -11,8 +11,8 @@ export function createWorld(scene) {
     const groundGeometry = new THREE.PlaneGeometry(100, 100)
     groundGeometry.rotateX(-Math.PI / 2);
     const groundMaterial = new THREE.MeshStandardMaterial({
-        color: 0x3a8d40,
-        roughness: 0.8
+        color: 0xd8c39e,
+        roughness: 0.9
     })
 
     const ground = new THREE.Mesh(groundGeometry, groundMaterial);
@@ -34,4 +34,8 @@ export function createSky(scene) {
   u.sunPosition.value.set(1,0.15,0.6).normalize()
 
   return sky;
+}
+
+export function createTerrainPatch(scene) {
+  
 }
