@@ -2,6 +2,9 @@ import * as THREE from "three"
 import { Sky } from "three/addons/objects/Sky.js";
 
 export function createWorld(scene) {
+  const colliders = [];
+
+
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
     const sun = new THREE.DirectionalLight(0xffffff, 2)
     sun.position.set(5,10,5)
@@ -37,5 +40,5 @@ export function createSky(scene) {
 }
 
 export function createTerrainPatch(scene) {
-  
+
 }

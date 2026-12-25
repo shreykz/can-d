@@ -53,13 +53,13 @@ document.addEventListener("alpine:init", () => {
       this.player.position.z += this.speed * delta;
       this.dynamicOffset.z = -0.8; // Back same
     },
-    moveLeft(delta) {
-      this.player.position.x -= this.speed * delta;
+    moveRight(delta) {
+      this.player.position.x += this.speed * delta;
       this.player.scale.x = -1;
       this.dynamicOffset.x = -1.5;
     },
-    moveRight(delta) {
-      this.player.position.x += this.speed * delta;
+    moveLeft(delta) {
+      this.player.position.x -= this.speed * delta;
       this.player.scale.x = 1;
       this.dynamicOffset.x = 1.5;
     },
@@ -91,9 +91,16 @@ document.addEventListener("alpine:init", () => {
         KeyA: () => this.moveLeft(delta),
         KeyD: () => this.moveRight(delta),
       }
+
+      let isMoving = false;
       for (const code in actions) {
-        if (this.keys[code]) actions[code]();
+        if (this.keys[code]) {
+          actions[code]()
+          isMoving = true;
+        };
       }
+
+      this.player.updateAnimation(delta, isMoving);
     },
     init() {
 			const canvas = this.$refs.scene;
