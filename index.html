@@ -28,7 +28,7 @@
 	</head>
 
 	<body>
-		<div x-data="gameData">
+		<div x-data="gameData" @keydown.window="onKeyDown($event)" @keyup.window="onKeyUp($event)" @blur.window="resetKeys()">
 			<div style="position: relative;">
 				<div
 					id="opening-overlay"
@@ -83,6 +83,7 @@
 							</button>
 							<button
 								class="square-btn"
+								@click="startGame"
 								style="background-color: var(--desert-yellow-color);"
 							>
 								<i data-lucide="play" style="color: white;"></i>
@@ -101,7 +102,11 @@
 				<div
 					x-show="isHUDVisible && !isOpeningVisible"
 					style="position: absolute; inset: 0;"
-				></div>
+				>
+				    <div class="" style="padding: 10px 20px; background-color: white; position: absolute; left: 0; top: 0;">
+								
+					</div>
+				</div>
 				<canvas x-ref="scene" />
 			</div>
 		</div>

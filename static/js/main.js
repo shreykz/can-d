@@ -1,17 +1,28 @@
 import * as THREE from "three";
 import { createWorld, createSky } from "./world.js";
-import { createPlayer } from "./player.js";
+import { createPlayer, applyOutline } from "./player.js";
 // Initializing three Djs
 
 document.addEventListener("alpine:init", () => {
-	Alpine.data("gameData", () => ({
+  Alpine.data("gameData", () => ({
+    keys: Alpine.raw({ KeyW: false, KeyA: false, KeyS: false, KeyD: false }), // Tracks for keyboard events (WASD+Spacebar)
 		logMode: true,
 		isOpeningVisible: true,
 		isHUDVisible: false,
     isInstructionsVisible: false,
     isGamePlaying: false,
+    gameOver: false,
     playerLife: 3,
 		// Logs
+		//
+		//
+		//
+		//
+    camera: null,
+    player: null,
+    cameraOffset: Alpine.raw(new THREE.Vector3(0, 4, 12)),
+    cameraLookTarget: Alpine.raw(new THREE.Vector3(0, 0, 0)),
+
 		log(content) {
 			if (!this.logMode) {
 				return;
@@ -22,8 +33,62 @@ document.addEventListener("alpine:init", () => {
 			this.isInstructionsVisible = !this.isInstructionsVisible
     },
     startGame() {
+      {/* this.log("Starting...")*/}
+      this.isGamePlaying = true;
+      this.isOpeningVisible = false;
+      this.isHUDVisible = true;
+    },
+    overGame() {
+      this.isGamePlaying = false;
+      this.isHUDVisible = false;
+      this.gameOver = true;
+    },
+    moveForward(delta) {
+      {/* this.log("moving f")*/ }
 
-		},
+    },
+    moveBackward(delta) {
+
+    },
+    moveLeft(delta) {
+
+    },
+    moveRight(delta) {
+
+    },
+    jump() {
+
+    },
+    onKeyDown(e) {
+      if (!this.isGamePlaying) return;
+      if (e.code in this.keys) {
+        this.keys[e.code] = true;
+        this.log(e.code)
+      } else if (e.code === "Space" && !e.repeat) {
+        e.preventDefault()
+        {/* this.jump();*/}
+      }
+    },
+    onKeyUp(e) {
+      if (e.code in this.keys) {
+        this.keys[e.code] = false;
+        {/* this.log(e.code)*/}
+      }
+    },
+    resetKeys() {
+      this.keys.KeyW = this.keys.keyA = this.keys.KeyS = this.key.keyD = false;
+    },
+    handleMovement(delta) {
+      const actions = {
+        KeyW: () => this.moveForward(delta),
+        KeyS: () => this.moveBackward(delta),
+        KeyA: () => this.moveLeft(delta),
+        KeyD: () => this.moveRight(delta),
+      }
+      for (const code in actions) {
+        if (this.keys[code]) actions[code]();
+      }
+    },
     init() {
 			const canvas = this.$refs.scene;
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -36,28 +101,40 @@ document.addEventListener("alpine:init", () => {
 			camera.lookAt(0,0,0)
 
 			const w = canvas.clientWidth, h = canvas.clientHeight
-
 			renderer.setSize(w,h,false)
-
 			camera.aspect = w / h;
-
 			camera.updateProjectionMatrix();
 
-      renderer.setAnimationLoop(() => {
-        sky.position.copy(camera.position);
-        renderer.render(scene, camera)
-			});
-
-			this.log("Starting game..");
 			// console.log(canvas);
 			//
 			// On screen elements
       createWorld(scene)
       const sky = createSky(scene);
-      const player = createPlayer(scene);
-      player.position.set(0, 2, 5) // Bringing a bit closer on z axis
+
+      // Player
+      const player = applyOutline(createPlayer(scene));
+      player.position.set(0, 2, 9) // Bringing a bit closer on z axis
+
+      const clock = new THREE.Clock();
+      const desiredPos = new THREE.Vector3();
+
+      renderer.setAnimationLoop(() => {
+        const delta = clock.getDelta();
+
+        if (this.isGamePlaying) {
+          this.handleMovement(delta);
+        }
+
+        desiredPos.copy(this.player.position).add(this.cameraOffset)
+        const smoothness = 1 - Math.exp(-5 * delta);
+        this.camera.position.lerp(desiredPos, smoothness);
+        this.cameraLookTarget.lerp(this.player.position, smoothness)
+        this.camera.lookAt(this.cameraLookTarget)
 
 
+        sky.position.copy(camera.position);
+        renderer.render(scene, camera)
+			});
     },
 	}));
 });
