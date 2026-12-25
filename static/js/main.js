@@ -20,7 +20,9 @@ document.addEventListener("alpine:init", () => {
 		//
     camera: null,
     player: null,
-    cameraOffset: Alpine.raw(new THREE.Vector3(0, 4, 12)),
+    speed: 6,
+    cameraOffset: Alpine.raw(new THREE.Vector3(0, 2, 5)),
+    dynamicOffset: Alpine.raw(new THREE.Vector3(0, 0, 0)),
     cameraLookTarget: Alpine.raw(new THREE.Vector3(0, 0, 0)),
 
 		log(content) {
@@ -44,17 +46,22 @@ document.addEventListener("alpine:init", () => {
       this.gameOver = true;
     },
     moveForward(delta) {
-      {/* this.log("moving f")*/ }
-
+      this.player.position.z -= this.speed * delta; // Pulls player moveForward
+      this.dynamicOffset.z = 1.2;
     },
     moveBackward(delta) {
-
+      this.player.position.z += this.speed * delta;
+      this.dynamicOffset.z = -0.8; // Back same
     },
     moveLeft(delta) {
-
+      this.player.position.x -= this.speed * delta;
+      this.player.scale.x = -1;
+      this.dynamicOffset.x = -1.5;
     },
     moveRight(delta) {
-
+      this.player.position.x += this.speed * delta;
+      this.player.scale.x = 1;
+      this.dynamicOffset.x = 1.5;
     },
     jump() {
 
@@ -66,7 +73,6 @@ document.addEventListener("alpine:init", () => {
         this.log(e.code)
       } else if (e.code === "Space" && !e.repeat) {
         e.preventDefault()
-        {/* this.jump();*/}
       }
     },
     onKeyUp(e) {
@@ -115,6 +121,10 @@ document.addEventListener("alpine:init", () => {
       const player = applyOutline(createPlayer(scene));
       player.position.set(0, 2, 9) // Bringing a bit closer on z axis
 
+      this.camera = Alpine.raw(camera);
+      this.player = Alpine.raw(player);
+
+
       const clock = new THREE.Clock();
       const desiredPos = new THREE.Vector3();
 
@@ -132,8 +142,8 @@ document.addEventListener("alpine:init", () => {
         this.camera.lookAt(this.cameraLookTarget)
 
 
-        sky.position.copy(camera.position);
-        renderer.render(scene, camera)
+        sky.position.copy(this.camera.position);
+        renderer.render(scene, this.camera)
 			});
     },
 	}));
