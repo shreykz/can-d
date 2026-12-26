@@ -2,7 +2,7 @@ import * as THREE from "three"
 import { Sky } from "three/addons/objects/Sky.js";
 
 const PATCH_SIZE = 100;
-const EDGE_THRESHOLD = 15;
+const PATCH_RADIUS = 2;
 
 export function createWorld(scene) {
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -12,12 +12,12 @@ export function createWorld(scene) {
 
   const patches = new Map();
 
-  function placePatch(gridX, gridZ, listeners = {}) {
+  function placePatch(gridX, gridZ) {
     const key = `${gridX},${gridZ}`;
 
     if (patches.has(key)) return patches.get(key);
 
-    const patch = createTerrainPatch(scene, gridX, gridZ, listeners);
+    const patch = createTerrainPatch(scene, gridX, gridZ);
 
     patches.set(key, patch);
 
@@ -26,13 +26,33 @@ export function createWorld(scene) {
 
   placePatch(0, 0); // Placing
 
+  function removePatch(key, patch) {
+    scene.remove(patch.mesh);
+    patch.mesh.geometry.dispose();
+    patch.mesh.material.dispose();
+    patches.delete(key);
+  }
+
   return {
     placePatch,
     checkPlayer(position) {
       const gridX = Math.floor(position.x / PATCH_SIZE + 0.5);
       const gridZ = Math.floor(position.z / PATCH_SIZE + 0.5);
 
-      patches.get(`${gridX},${gridZ}`)?.checkEdges(position)
+      for (let x = gridX - PATCH_RADIUS; x <= gridX + PATCH_RADIUS; x++) {
+        for (let z = gridZ - PATCH_RADIUS; z <= gridZ + PATCH_RADIUS; z++) {
+          placePatch(x, z);
+        }
+      }
+
+      for (const [key, patch] of patches) {
+        if (
+          Math.abs(patch.gridX - gridX) > PATCH_RADIUS ||
+          Math.abs(patch.gridZ - gridZ) > PATCH_RADIUS
+        ) {
+          removePatch(key, patch);
+        }
+      }
     }
   }
 }
@@ -53,7 +73,7 @@ export function createSky(scene) {
 }
 
 
-export function createTerrainPatch(scene, gridX = 0, gridZ = 0, listeners = {}) {
+export function createTerrainPatch(scene, gridX = 0, gridZ = 0) {
   const geometry = new THREE.PlaneGeometry(PATCH_SIZE, PATCH_SIZE);
   geometry.rotateX(-Math.PI / 2)
 
@@ -67,29 +87,9 @@ export function createTerrainPatch(scene, gridX = 0, gridZ = 0, listeners = {}) 
   mesh.receiveShadow = true;
   scene.add(mesh);
 
-  const activeEdges = new Set();
+  return { mesh, gridX, gridZ };
+}
 
-  function checkEdges(playerPosition) {
-    const localX = playerPosition.x - mesh.position.x;
-
-    const localZ = playerPosition.z - mesh.position.z;
-
-    const nearEdges = {
-      east: localX >= PATCH_SIZE / 2 - EDGE_THRESHOLD,
-      west: localX <= -PATCH_SIZE / 2 + EDGE_THRESHOLD,
-      south: localZ >= PATCH_SIZE / 2 - EDGE_THRESHOLD,
-      north: localZ <= -PATCH_SIZE / 2 + EDGE_THRESHOLD
-    } // Detect, tell us when player's at edges
-
-    for (const [edge, isNear] of Object.entries(nearEdges)) {
-      if (isNear && !activeEdges.has(edge)) {
-        activeEdges.add(edge);
-        console.log(`Player reached ${edge} edge on patch (${gridX}, ${gridZ})`);
-        listeners[edge]?.({ edge, gridX, gridZ, mesh });
-      } else if (!isNear) {
-        activeEdges.delete(edge)
-      }
-    }
-  }
-  return {mesh, gridX, gridZ, checkEdges}
+function plantOasis() {
+  
 }
