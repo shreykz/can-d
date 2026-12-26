@@ -20,6 +20,7 @@ document.addEventListener("alpine:init", () => {
 		//
     camera: null,
     player: null,
+    ground: null,
     speed: 6,
     cameraOffset: Alpine.raw(new THREE.Vector3(0, 2, 5)),
     dynamicOffset: Alpine.raw(new THREE.Vector3(0, 0, 0)),
@@ -29,7 +30,7 @@ document.addEventListener("alpine:init", () => {
 			if (!this.logMode) {
 				return;
 			}
-			console.log(content);
+			// console.log(content);
 		},
 		toggleInstructions() {
 			this.isInstructionsVisible = !this.isInstructionsVisible
@@ -66,11 +67,16 @@ document.addEventListener("alpine:init", () => {
     jump() {
 
     },
+    checkGeneration() {
+      // Checks when new terrain is to generated
+      this.ground.checkPlayer(this.player.position);
+      // Check for multiples
+    },
     onKeyDown(e) {
       if (!this.isGamePlaying) return;
       if (e.code in this.keys) {
         this.keys[e.code] = true;
-        this.log(e.code)
+        // this.log(e.code)
       } else if (e.code === "Space" && !e.repeat) {
         e.preventDefault()
       }
@@ -121,7 +127,7 @@ document.addEventListener("alpine:init", () => {
 			// console.log(canvas);
 			//
 			// On screen elements
-      createWorld(scene)
+      this.ground = Alpine.raw(createWorld(scene)) // Ground
       const sky = createSky(scene);
 
       // Player
@@ -140,6 +146,7 @@ document.addEventListener("alpine:init", () => {
 
         if (this.isGamePlaying) {
           this.handleMovement(delta);
+          this.checkGeneration()
         }
 
         desiredPos.copy(this.player.position).add(this.cameraOffset)
