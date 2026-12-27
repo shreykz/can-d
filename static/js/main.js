@@ -22,7 +22,7 @@ document.addEventListener("alpine:init", () => {
     player: null,
     ground: null,
     speed: 6,
-    cameraOffset: Alpine.raw(new THREE.Vector3(0, 2, 5)),
+    cameraOffset: Alpine.raw(new THREE.Vector3(0, 0, 5)),
     dynamicOffset: Alpine.raw(new THREE.Vector3(0, 0, 0)),
     cameraLookTarget: Alpine.raw(new THREE.Vector3(0, 0, 0)),
 
@@ -148,6 +148,8 @@ document.addEventListener("alpine:init", () => {
           this.handleMovement(delta);
           this.checkGeneration()
         }
+
+        this.player.position.y = this.ground.getHeightAt(this.player.position.x, this.player.position.z) + 2.5;
 
         desiredPos.copy(this.player.position).add(this.cameraOffset)
         const smoothness = 1 - Math.exp(-5 * delta);

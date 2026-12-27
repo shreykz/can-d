@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { Sky } from "three/addons/objects/Sky.js";
+import {createTerrain} from "./terrain.js"
 
 const PATCH_SIZE = 100;
 const PATCH_RADIUS = 2;
@@ -53,6 +54,13 @@ export function createWorld(scene) {
           removePatch(key, patch);
         }
       }
+    },
+    getHeightAt(x, z) {
+      const gridX = Math.floor(x / PATCH_SIZE + 0.5);
+      const gridZ = Math.floor(z / PATCH_SIZE + 0.5);
+
+      const patch = placePatch(gridX, gridZ)
+      return patch.terrain.getHeightAt(x,z)
     }
   }
 }
@@ -74,22 +82,15 @@ export function createSky(scene) {
 
 
 export function createTerrainPatch(scene, gridX = 0, gridZ = 0) {
-  const geometry = new THREE.PlaneGeometry(PATCH_SIZE, PATCH_SIZE);
-  geometry.rotateX(-Math.PI / 2)
+  const terrain = createTerrain({ worldSize: PATCH_SIZE, offsetX: gridX * PATCH_SIZE, offsetZ: gridZ * PATCH_SIZE }) // Using external fun.
+  const mesh = terrain.mesh;
 
-  const material = new THREE.MeshStandardMaterial({
-    color: 0xd8c39e,
-    roughness: 0.9,
-  })
+  mesh.position.set(gridX * PATCH_SIZE, 0, gridZ * PATCH_SIZE)
 
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(gridX * PATCH_SIZE, 0, gridZ * PATCH_SIZE);
-  mesh.receiveShadow = true;
-  scene.add(mesh);
-
-  return { mesh, gridX, gridZ };
+  scene.add(mesh)
+  return { mesh, terrain, gridX, gridZ, dispose: terrain.dispose };
 }
 
 function plantOasis() {
-  
+
 }
