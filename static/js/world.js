@@ -13,6 +13,9 @@ export function createWorld(scene) {
 
   const patches = new Map();
 
+  let lastGridX = null
+  let lastGridZ = null;
+
   function placePatch(gridX, gridZ) {
     const key = `${gridX},${gridZ}`;
 
