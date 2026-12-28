@@ -4,7 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
-            name="description"
+            name="descripftion"
             content="Game: Run through Sand Dunes. Capture oasis before evil hit you."
         />
         <script type="importmap">
@@ -58,6 +58,8 @@
                                 width: 650px;
                                 height: max-content;
                                 background-color: white;
+                                display: flex;
+                                flex-direction: column;
                             "
                         >
                             <div
@@ -102,6 +104,9 @@
                                     How it works?
                                 </h3>
                             </div>
+                            <ol id="instruction-list">
+                                <li>Start the game using play button. Move your character using WASD/arrow keys.</li>
+                            </ol>
                         </div>
                     </div>
                     <div
@@ -153,6 +158,9 @@
                         >
                             <button
                                 class="primary-button"
+                                href="https://github.com/shreykz?tab=repositories"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 style="
                                     color: white;
                                     background-color: var(
@@ -229,10 +237,31 @@
                         <div style="width: 33%"></div>
                     </div>
                 </div>
+                <div x-show="isIntroActive && !isHUDVisible && !isOpeningVisible" style="position: absolute; inset: 0;">
+                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+                        <div style="background-color: white; width: 420px; min-height: max-content; border-radius: 10px;">
+                            <div style="padding: 10px;">
+                                <p style="font-size: 23px; margin: 0;" x-text="introMaterial.content">Born in the desert.</p>
+                            </div>
+                            <div style="display: flex; flex-direction: row; gap: 5px; padding: 10px;">
+                                <button class="primary-button" style="width: 50%; background-color: var(--desert-yellow-color); color: white;" @click="wrapGameIntro">Skip</button>
+                                <button class="primary-button" @click="continueIntroHit" style="width: 50%; background-color: var(--desert-green-color); color: white"><span x-text="introMaterial.continueButtonContent"></span></button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
                 <div
                     x-show="isHUDVisible && !isOpeningVisible"
                     style="position: absolute; inset: 0"
                 >
+                    <div style="position: absolute; top: 0; right: 0; min-width: max-content; max-width: 380px; width: 380px; background-color: rgba(0, 0, 0, 0.2); min-height: 320px; height: 320px;">
+                        <ul style="list-style-type: none; color: var(--desert-oasis-color); max-height: 280px; overflow-y: auto;">
+                            <template x-for="(entry, index) in logs" :key="index">
+                                <li x-text="`[log] ${entry}`"></li>
+                            </template>
+                        </ul>
+                    </div>
                     <div
                         class=""
                         style="
@@ -248,6 +277,7 @@
                         "
                     >
                         <div
+                            id="stats-pill"
                             style="
                                 display: flex;
                                 flex-direction: row;

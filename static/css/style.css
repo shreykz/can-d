@@ -137,3 +137,19 @@ canvas[x-ref="scene"] {
 	transform: scale(0.8);
 }
 
+ol[id="instruction-list"] {
+    list-style-position: inside;
+    padding: 10px;
+    color: var(--desert-red-color);
+}
+
+div[id="stats-pill"] {
+    transform: scale(1);
+    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+div[id="stats-pill"]:hover
+,div[id="stats-pill"]:focus {
+    transform: scale(1.1);
+}
+

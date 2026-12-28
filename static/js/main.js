@@ -7,7 +7,9 @@ document.addEventListener("alpine:init", () => {
   Alpine.data("gameData", () => ({
     keys: Alpine.raw({ KeyW: false, KeyA: false, KeyS: false, KeyD: false }), // Tracks for keyboard events (WASD+Spacebar)
 		logMode: true,
-		isOpeningVisible: true,
+		logs: [],
+    isOpeningVisible: true,
+    isIntroActive: false, // Game intro characters, objectives.
 		isHUDVisible: false,
     isInstructionsVisible: false,
     isGamePlaying: false,
@@ -17,7 +19,12 @@ document.addEventListener("alpine:init", () => {
 		//
 		//
 		//
-		//
+    introMaterial: {
+      introAt: 0,
+      continueButtonContent: "Continue",
+      content: "",
+      imgSrc: "",
+		},
     camera: null,
     player: null,
     ground: null,
@@ -25,21 +32,26 @@ document.addEventListener("alpine:init", () => {
     cameraOffset: Alpine.raw(new THREE.Vector3(0, 0, 5)),
     dynamicOffset: Alpine.raw(new THREE.Vector3(0, 0, 0)),
     cameraLookTarget: Alpine.raw(new THREE.Vector3(0, 0, 0)),
-
+    gameIntro: [
+      { imgSrc: "", content: "", continueButtonContent: "Continue", isSkipVisible: true },
+      
+    ], // Game Intro Script
 		log(content) {
-			if (!this.logMode) {
-				return;
-			}
-			// console.log(content);
+			if (!this.logMode) return;
+			this.logs.push(content);
 		},
 		toggleInstructions() {
 			this.isInstructionsVisible = !this.isInstructionsVisible
     },
     startGame() {
-      {/* this.log("Starting...")*/}
+      this.isOpeningVisible = false;
+      this.isIntroActive = true;
+    },
+    wrapGameIntro()  {
       this.isGamePlaying = true;
       this.isOpeningVisible = false;
-      this.isHUDVisible = true;
+      this.isIntroActive = false;
+      this.isHUDVisible = true
     },
     overGame() {
       this.isGamePlaying = false;
@@ -67,6 +79,12 @@ document.addEventListener("alpine:init", () => {
     jump() {
 
     },
+    nextButtonIntro () {
+      this.introMaterial.introAt += 1
+    },
+    continueIntroHit() {
+      
+    },
     checkGeneration() {
       // Checks when new terrain is to generated
       this.ground.checkPlayer(this.player.position);
@@ -76,7 +94,6 @@ document.addEventListener("alpine:init", () => {
       if (!this.isGamePlaying) return;
       if (e.code in this.keys) {
         this.keys[e.code] = true;
-        // this.log(e.code)
       } else if (e.code === "Space" && !e.repeat) {
         e.preventDefault()
       }
@@ -84,11 +101,10 @@ document.addEventListener("alpine:init", () => {
     onKeyUp(e) {
       if (e.code in this.keys) {
         this.keys[e.code] = false;
-        {/* this.log(e.code)*/}
       }
     },
     resetKeys() {
-      this.keys.KeyW = this.keys.keyA = this.keys.KeyS = this.key.keyD = false;
+      this.keys.KeyW = this.keys.keyA = this.keys.KeyS = this.keys.keyD = false;
     },
     handleMovement(delta) {
       const actions = {
@@ -109,6 +125,11 @@ document.addEventListener("alpine:init", () => {
       this.player.updateAnimation(delta, isMoving);
     },
     init() {
+      this.introMaterial.content = this.gameIntro[this.introMaterial.introAt].content
+      this.introMaterial.continueButtonContent = this.gameIntro[this.introMaterial.introAt].continueButtonContent
+      this.introMaterial  .imgSrc = this.gameIntro[this.introMaterial.introAt].imgSrc
+
+      
 			const canvas = this.$refs.scene;
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
       const scene = new THREE.Scene();
