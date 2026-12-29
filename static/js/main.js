@@ -34,7 +34,8 @@ document.addEventListener("alpine:init", () => {
     cameraLookTarget: Alpine.raw(new THREE.Vector3(0, 0, 0)),
     gameIntro: [
       { imgSrc: "", content: "", continueButtonContent: "Continue", isSkipVisible: true },
-      
+      { imgSrc: "", content: "", continueButtonContent: "Got it!", isSkipVisible: true },
+
     ], // Game Intro Script
 		log(content) {
 			if (!this.logMode) return;
@@ -44,6 +45,7 @@ document.addEventListener("alpine:init", () => {
 			this.isInstructionsVisible = !this.isInstructionsVisible
     },
     startGame() {
+      //
       this.isOpeningVisible = false;
       this.isIntroActive = true;
     },
@@ -83,7 +85,22 @@ document.addEventListener("alpine:init", () => {
       this.introMaterial.introAt += 1
     },
     continueIntroHit() {
-      
+      if (this.introMaterial.introAt === this.gameIntro.length - 1) {
+        {/* console.log("End.")*/ }
+        this.isIntroActive = false
+        this.isGamePlaying = true
+        this.isHUDVisible = true
+      }
+      this.introMaterial.introAt += 1
+      this.updateIntro()
+    },
+    updateIntro() {
+      if (this.introMaterial.introAt > this.gameIntro.length - 1) {
+        return
+      }
+      this.introMaterial.content = this.gameIntro[this.introMaterial.introAt].content
+      this.introMaterial.continueButtonContent = this.gameIntro[this.introMaterial.introAt].continueButtonContent
+      this.introMaterial.imgSrc = this.gameIntro[this.introMaterial.introAt].imgSrc
     },
     checkGeneration() {
       // Checks when new terrain is to generated
@@ -125,11 +142,8 @@ document.addEventListener("alpine:init", () => {
       this.player.updateAnimation(delta, isMoving);
     },
     init() {
-      this.introMaterial.content = this.gameIntro[this.introMaterial.introAt].content
-      this.introMaterial.continueButtonContent = this.gameIntro[this.introMaterial.introAt].continueButtonContent
-      this.introMaterial  .imgSrc = this.gameIntro[this.introMaterial.introAt].imgSrc
+      this.updateIntro()
 
-      
 			const canvas = this.$refs.scene;
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
       const scene = new THREE.Scene();

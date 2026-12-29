@@ -4,6 +4,39 @@ import {createTerrain} from "./terrain.js"
 
 const PATCH_SIZE = 100;
 const PATCH_RADIUS = 2;
+const PLANTS = [
+  { src: "/static/plants-transparent/cactus-01.png", height: 3.2, aspect: 287 / 316 },
+  { src: "/static/plants-transparent/cactus-04-3d.png", height: 3.1, aspect: 201 / 295 },
+  { src: "/static/plants-transparent/plant-03.png", height: 2.1, aspect: 110 / 158 },
+  { src: "/static/plants-transparent/plant-15.png", height: 1.8, aspect: 72 / 106 },
+  { src: "/static/plants-transparent/plant-16.png", height: 1.7, aspect: 144 / 177 },
+  { src: "/static/plants-transparent/plant-20.png", height: 2.2, aspect: 58 / 102}
+]
+
+const plantTextures = new Map();
+const plantGeometry = new THREE.PlaneGeometry(1, 1);
+
+function randomForPatch(gridX, gridZ) {
+  let state = (
+    Math.imul(gridX + 4096, 73812300) ^ Math.imul(gridZ + 4096, 19066501)
+  ) >>> 0; // Stateh
+  return () => {
+    state += 0x6d2b79f5;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294561931;
+  }
+}
+
+function getPlantTexture(src) {
+  if (!plantTextures.has(src)) {
+    const texture = new THREE.TextureLoader().load(src);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    plantTextures.set(src, texture);
+  }
+  return plantTextures.get(src);
+}
 
 export function createWorld(scene) {
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -95,5 +128,9 @@ export function createTerrainPatch(scene, gridX = 0, gridZ = 0) {
 }
 
 function plantOasis() {
+
+}
+
+export function createVegetation() {
 
 }
